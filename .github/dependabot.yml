@@ -1,0 +1,19 @@
+# Dependabot: měsíční pull requesty s aktualizacemi akcí ve společných workflow.
+# Změna společného workflow platí hned pro všechny repozitáře organizace, pull request se slučuje až po ruční kontrole, viz CLAUDE.md.
+# Labels jen z existujících labels repozitáře, výchozí labels by Dependabot založil.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "05:00"
+      timezone: Europe/Prague
+    # Nová verze se navrhne až týden po vydání.
+    cooldown:
+      default-days: 7
+    labels: [dependencies]
+    groups:
+      github-actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
