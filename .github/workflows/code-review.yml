@@ -12,7 +12,10 @@ jobs:
     name: Analysis
     # Jen u pull requestu, ne u draftu: kontrola proběhne po převodu na Ready for review.
     # Samotné draft == false by platilo i bez pull requestu (ruční spuštění CI), null se porovnává jako false.
-    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+    # Ne u běhů spuštěných Dependabotem: změna je jen v manifestech a lock souborech a claude-code-action běh spuštěný botem odmítne.
+    # Přeskočená úloha (i Findings, která na ní závisí) se u povinného checku počítá jako úspěch.
+    # Když do pull requestu od Dependabota pushne člověk, běh spustil on a kontrola proběhne.
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft && github.actor != 'dependabot[bot]'
     runs-on: [self-hosted, coolify]
     timeout-minutes: 25
     # Nový push do pull requestu zruší rozběhnutou kontrolu předchozího commitu.

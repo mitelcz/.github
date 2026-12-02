@@ -13,7 +13,7 @@ Výchozí šablony platí pro všechny repozitáře organizace, které nemají v
 
 ## Automatická kontrola pull requestů
 
-Workflow `code-review.yml` zkontroluje pull request jako úloha CI repozitáře, až po průchodu bránou kvality (lint, testy atd.), takže se neplatí kontrola kódu, který bránou neprošel. Nálezy zapíše jako komentáře u řádků a průběžně aktualizovaný souhrnný komentář pod účtem `claude[bot]`. Kontroluje jen pull requesty, drafty přeskakuje (kontrola proběhne po převodu na Ready for review). Pull request neschvaluje. Workflow má dvě úlohy:
+Workflow `code-review.yml` zkontroluje pull request jako úloha CI repozitáře, až po průchodu bránou kvality (lint, testy atd.), takže se neplatí kontrola kódu, který bránou neprošel. Nálezy zapíše jako komentáře u řádků a průběžně aktualizovaný souhrnný komentář pod účtem `claude[bot]`. Kontroluje jen pull requesty, drafty přeskakuje (kontrola proběhne po převodu na Ready for review). Přeskakuje i běhy spuštěné Dependabotem: jeho pull requesty mění jen manifesty a lock soubory a ověří je brána kvality, přeskočené checky se počítají jako úspěch. Když do takového pull requestu pushne člověk (třeba úprava kódu po aktualizaci hlavní verze), kontrola proběhne. Pull request neschvaluje. Workflow má dvě úlohy:
 
 - **Analysis** pull request zkontroluje. Check je červený jen tehdy, když kontrola neproběhla (přeskočila se nebo nedoběhla).
 - **Findings** je červený, dokud zůstává nevyřešená konverzace u nálezu kontroly. Opravený nález i nález zdůvodněný v odpovědi se označí Resolve conversation a úloha se spustí znovu (Re-run failed jobs). Úloha nevolá Claude API, kontrola Claudem se při tom neopakuje.
