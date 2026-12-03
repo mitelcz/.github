@@ -10,7 +10,6 @@ updates:
       time: "05:00"
       timezone: Europe/Prague
     # Nová verze se navrhne až týden po vydání.
-    # Na security updates se cooldown nevztahuje, ty chodí hned.
     cooldown:
       default-days: 7
     labels: [dependencies]
