@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "nav=$(gh api repos/mitelcz/docs/contents/mkdocs.yml -H 'Accept: application/vnd.github.raw' 2>/dev/null | sed -n '/^nav:/,$p'); [ -n \"$nav\" ] && printf '%s\\n\\n%s\\n' 'Mapa firemní dokumentace (sekce nav z mkdocs.yml v repozitáři mitelcz/docs, načtená při startu session). Je zdrojem pravdy podle oddílu Firemní dokumentace v CLAUDE.md, stránku k práci, které se týká, si přečti: gh api repos/mitelcz/docs/contents/docs/<cesta>.md -H \"Accept: application/vnd.github.raw\"' \"$nav\"; exit 0",
+            "command": "nav=$(gh api repos/mitelcz/docs/contents/mkdocs.yml -H 'Accept: application/vnd.github.raw' 2>/dev/null | sed -n '/^nav:/,$p'); [ -n \"$nav\" ] && printf '%s\\n\\n%s\\n' 'Mapa firemní dokumentace (sekce nav z mkdocs.yml v repozitáři mitelcz/docs, načtená při startu session). Je zdrojem pravdy podle oddílu Firemní dokumentace v CLAUDE.md. Stránku k práci, které se týká, si přečti přes MCP server firemní dokumentace (https://docs.mitel.cz/mcp), je-li připojený, cestu z mapy přijme přímo; jinak: gh api repos/mitelcz/docs/contents/docs/<cesta>.md -H \"Accept: application/vnd.github.raw\"' \"$nav\"; exit 0",
             "timeout": 15
           }
         ]

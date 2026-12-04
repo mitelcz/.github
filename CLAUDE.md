@@ -8,10 +8,10 @@ Repozitář `.github` organizace `mitelcz` drží společná GitHub workflow (au
 
 ## Firemní dokumentace
 
-Zdrojem pravdy pro všechno, co přesahuje kód tohoto repozitáře (infrastruktura, nasazení a provoz, pravidla vývoje, práce s GitHubem: issues, commity, větve a pull requesty), je firemní dokumentace v repozitáři `mitelcz/docs` na GitHubu. Před prací, která se takových věcí týká, si přečti příslušné stránky, vždy aktuální verzi z GitHubu, ne lokální klon:
+Zdrojem pravdy pro všechno, co přesahuje kód tohoto repozitáře (infrastruktura, nasazení a provoz, pravidla vývoje, práce s GitHubem: issues, commity, větve a pull requesty), je firemní dokumentace v repozitáři `mitelcz/docs` na GitHubu. Před prací, která se takových věcí týká, si přečti příslušné stránky, vždy aktuální verzi, ne lokální klon:
 
-- mapa stránek: sekce `nav` v `gh api repos/mitelcz/docs/contents/mkdocs.yml -H "Accept: application/vnd.github.raw"`
-- stránka: `gh api repos/mitelcz/docs/contents/docs/<cesta>.md -H "Accept: application/vnd.github.raw"`
+- máš-li připojený MCP server firemní dokumentace (`https://docs.mitel.cz/mcp`), hledej a čti přes něj: najde sekce podle obsahu a dlouhé stránky vrací po částech
+- jinak přes `gh`: mapa stránek je sekce `nav` v `gh api repos/mitelcz/docs/contents/mkdocs.yml -H "Accept: application/vnd.github.raw"`, stránka `gh api repos/mitelcz/docs/contents/docs/<cesta>.md -H "Accept: application/vnd.github.raw"`
 
 Když se dokumentace a skutečnost rozcházejí, upozorni na to uživatele.
 
